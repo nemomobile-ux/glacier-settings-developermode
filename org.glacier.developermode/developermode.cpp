@@ -25,7 +25,7 @@
 
 DeveloperMode::DeveloperMode(QQuickItem* parent)
     : QObject { parent }
-    , m_available(QFile::exists("/usr/bin/sshd"))
+    , m_available(QFile::exists("/usr/bin/sshd") || QFile::exists("/usr/sbin/sshd"))
     , m_enabled(false)
 {
     QDBusConnection systemDBusConnection = QDBusConnection::systemBus();
@@ -93,7 +93,7 @@ void DeveloperMode::propagateEnabled()
 
 void DeveloperMode::onSshDChanged(QString path)
 {
-    bool ssdAvaileble = QFile::exists("/usr/bin/sshd");
+    bool ssdAvaileble = (QFile::exists("/usr/bin/sshd") || QFile::exists("/usr/sbin/sshd"));
     if (ssdAvaileble != m_available) {
         m_available = ssdAvaileble;
         emit availableChanged();

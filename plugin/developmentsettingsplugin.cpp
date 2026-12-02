@@ -29,7 +29,7 @@ DevelopmentSettingsPlugin::DevelopmentSettingsPlugin(QObject* parent)
     sshdWatcher.addPath("/usr/bin/sshd");
     connect(&sshdWatcher, &QFileSystemWatcher::fileChanged, this, &DevelopmentSettingsPlugin::onSshDChanged);
 
-    m_enabled = QFile::exists("/usr/bin/sshd");
+    m_enabled = (QFile::exists("/usr/bin/sshd") || QFile::exists("/usr/sbin/sshd"));
 }
 
 bool DevelopmentSettingsPlugin::enabled()
@@ -39,7 +39,7 @@ bool DevelopmentSettingsPlugin::enabled()
 
 void DevelopmentSettingsPlugin::onSshDChanged(QString path)
 {
-    bool ssdAvaileble = QFile::exists("/usr/bin/sshd");
+    bool ssdAvaileble = (QFile::exists("/usr/bin/sshd") || QFile::exists("/usr/sbin/sshd"));
     if (ssdAvaileble != m_enabled) {
         m_enabled = ssdAvaileble;
         emit pluginChanged(id());
