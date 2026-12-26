@@ -1,0 +1,3 @@
+module org.glacier.developermode
+DeveloperMode 1.0 DeveloperMode.qml
+singleton DeveloperModeState 1.0 DeveloperModeState.qml
