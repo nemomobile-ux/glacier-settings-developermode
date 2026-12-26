@@ -42,10 +42,11 @@ Page {
         id: developerModeColumn
         spacing: Theme.itemSpacingLarge
 
-        RightCheckBox {
+        CheckDelegate {
             id: developerModeCheckBox
+            width: developerModeColumn.width
             checked: developerMode.enabled
-            label: qsTr("Enable")
+            text: qsTr("Enable")
 
             onClicked: {
                 developerMode.enabled = developerModeCheckBox.checked

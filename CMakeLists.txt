@@ -40,4 +40,10 @@ add_subdirectory(org.glacier.developermode)
 add_subdirectory(daemon)
 add_subdirectory(plugin)
 
+option(BUILD_TESTING "Build the QML test (needs qmltestrunner)" OFF)
+if(BUILD_TESTING)
+    enable_testing()
+    add_subdirectory(tests)
+endif()
+
 feature_summary(WHAT ALL FATAL_ON_MISSING_REQUIRED_PACKAGES)
